@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img">
+  <title>A yellow mooring buoy and a peach thermos on a dock, with clay town pins and Thames ramp pins along a navy coast.</title>
+  <rect width="1200" height="750" fill="#F3EEE6"/>
+  <circle cx="78" cy="78" r="10" fill="#C45C32"/>
+  <rect x="104" y="72" width="148" height="12" rx="6" fill="#1E4A42"/>
+  <path d="M248 148 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" fill="#F9E900"/>
+  <path d="M1048 176 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#00C2D1"/>
+  <circle cx="1132" cy="108" r="34" fill="#F9E900"/>
+  <circle cx="1132" cy="108" r="16" fill="#F6AF65"/>
+
+  <path d="M0 400 C180 356 300 448 500 400 C720 348 900 448 1200 372 L1200 750 L0 750 Z" fill="#0A1045"/>
+  <path d="M0 488 C220 444 380 536 600 488 C840 436 1000 520 1200 468 L1200 750 L0 750 Z" fill="#1E4A42"/>
+  <path d="M0 612 C280 568 540 668 820 612 C1000 572 1120 640 1200 604 L1200 750 L0 750 Z" fill="#0A1045"/>
+  <path d="M40 530 C140 508 200 552 300 528" fill="none" stroke="#00C2D1" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 574 C170 552 230 596 330 572" fill="none" stroke="#00C2D1" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <path d="M720 408 C800 332 900 292 1040 276 C1160 262 1200 304 1200 304 L1200 448 C1060 486 880 468 760 420 C740 408 728 412 720 408 Z" fill="#14352F"/>
+  <path d="M748 396 C850 338 970 314 1110 308" fill="none" stroke="#F6AF65" stroke-width="10" stroke-linecap="round"/>
+
+  <g transform="translate(868 248)">
+    <path d="M18 0c-9.4 0-17 7.6-17 17 0 13 17 31 17 31s17-18 17-31c0-9.4-7.6-17-17-17z" fill="#C45C32"/>
+    <circle cx="18" cy="17" r="6.5" fill="#FBF7F1"/>
+  </g>
+  <g transform="translate(990 228)">
+    <path d="M16 0c-8.3 0-15 6.7-15 15 0 11.5 15 27 15 27s15-15.5 15-27c0-8.3-6.7-15-15-15z" fill="#C45C32"/>
+    <circle cx="16" cy="15" r="5.5" fill="#FBF7F1"/>
+  </g>
+  <g transform="translate(1092 286)">
+    <path d="M14 0c-7.2 0-13 5.8-13 13 0 10 13 24 13 24s13-14 13-24c0-7.2-5.8-13-13-13z" fill="#1E4A42"/>
+    <circle cx="14" cy="13" r="5" fill="#00C2D1"/>
+  </g>
+  <g transform="translate(788 312)">
+    <path d="M13 0c-6.6 0-12 5.4-12 12 0 9 12 22 12 22s12-13 12-22c0-6.6-5.4-12-12-12z" fill="#1E4A42"/>
+    <circle cx="13" cy="12" r="4.5" fill="#00C2D1"/>
+  </g>
+
+  <rect x="168" y="392" width="16" height="168" rx="6" fill="#C45C32"/>
+  <rect x="392" y="408" width="16" height="160" rx="6" fill="#C45C32"/>
+  <path d="M184 404 L228 430 L184 456 Z" fill="#ED33B9"/>
+  <rect x="108" y="368" width="340" height="28" rx="8" fill="#F6AF65"/>
+  <rect x="108" y="396" width="340" height="12" fill="#C45C32"/>
+  <g stroke="#C45C32" stroke-width="3">
+    <line x1="156" y1="368" x2="156" y2="396"/>
+    <line x1="204" y1="368" x2="204" y2="396"/>
+    <line x1="252" y1="368" x2="252" y2="396"/>
+    <line x1="300" y1="368" x2="300" y2="396"/>
+    <line x1="348" y1="368" x2="348" y2="396"/>
+    <line x1="396" y1="368" x2="396" y2="396"/>
+  </g>
+
+  <path d="M292 248 C334 236 346 292 332 328" fill="none" stroke="#0A1045" stroke-width="12" stroke-linecap="round"/>
+  <rect x="214" y="214" width="78" height="154" rx="28" fill="#F6AF65"/>
+  <rect x="214" y="286" width="78" height="18" fill="#F9E900"/>
+  <rect x="228" y="236" width="12" height="86" rx="6" fill="#FBF7F1" opacity="0.55"/>
+  <rect x="204" y="188" width="98" height="34" rx="12" fill="#0A1045"/>
+  <rect x="230" y="168" width="46" height="26" rx="10" fill="#00C2D1"/>
+  <rect x="244" y="156" width="18" height="16" rx="6" fill="#F9E900"/>
+
+  <path d="M590 548 C624 608 556 668 598 734" fill="none" stroke="#F6AF65" stroke-width="8" stroke-linecap="round"/>
+  <defs>
+    <clipPath id="buoy">
+      <circle cx="560" cy="456" r="112"/>
+    </clipPath>
+  </defs>
+  <circle cx="560" cy="456" r="112" fill="#F9E900"/>
+  <g clip-path="url(#buoy)">
+    <rect x="448" y="432" width="224" height="40" fill="#00C2D1"/>
+  </g>
+  <circle cx="560" cy="456" r="112" fill="none" stroke="#0A1045" stroke-width="8"/>
+  <circle cx="560" cy="368" r="18" fill="#0A1045"/>
+  <circle cx="560" cy="368" r="8" fill="#F3EEE6"/>
+  <rect x="552" y="384" width="16" height="22" rx="4" fill="#0A1045"/>
+
+  <path d="M760 548 L912 548 L874 598 L798 598 Z" fill="#FBF7F1"/>
+  <rect x="830" y="456" width="8" height="96" rx="3" fill="#0A1045"/>
+  <path d="M838 464 L910 548 L838 548 Z" fill="#00C2D1"/>
+  <path d="M838 478 L786 548 L838 548 Z" fill="#ED33B9"/>
+</svg>
