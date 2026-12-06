@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LabCard, labTones } from "@/components/lab-card";
 import { getProjects } from "@/lib/projects";
 
@@ -31,6 +32,9 @@ export default function LabPage() {
             This is where I tinker. Some of these are experiments that turned into real products. Some are weekly builds
             I spin up to learn something specific or test whether an idea has legs. None of them are finished —
             that&apos;s the point. The goal is to stay hands-on, keep building, and let the best ideas grow from there.
+          </p>
+          <p>
+            Love to collaborate with other people — if you have ideas, <Link href="/hello">get in touch</Link>.
           </p>
         </div>
 
