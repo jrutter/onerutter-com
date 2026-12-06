@@ -16,7 +16,7 @@ Human overview: [README.md](README.md). How-tos: [docs/](docs/).
 
 ## Purpose
 
-A public personal site: who Jake is, the small apps he builds, notes, and a travel timeline. Canonical URL `https://onerutter.com`, hardcoded in `lib/site.ts` (`siteUrl`). There is no CMS, database, or auth. Content is files in this repo, published by merging to `main`.
+A public personal site: who Jake is, the small apps he builds, and a travel timeline. Writing is on Medium (`notesUrl` in `lib/site.ts`). Canonical URL `https://onerutter.com`, hardcoded in `lib/site.ts` (`siteUrl`). There is no CMS, database, or auth. Content is files in this repo, published by merging to `main`.
 
 ## Stack
 
@@ -73,21 +73,21 @@ node scripts/prepare-trip-photos.mjs <slug> <folder> --no-watermark
 
 | URL | Source | What it shows |
 | --- | --- | --- |
-| `/` | `app/page.tsx` | Hello, three featured builds, six selected years, the book, and up to three latest published notes. JSON-LD `Person`. |
+| `/` | `app/page.tsx` | Hello, three featured builds, six selected years, and the book. JSON-LD `Person`. No notes section. |
 | `/story` | `app/story/page.tsx` | Portrait, published about paragraphs, “What draws me in”, full timeline (newest year first), and interests. |
 | `/lab` | `app/lab/page.tsx` | Every project in `content/projects/`, as color cards. |
-| `/notes` | `app/notes/page.tsx` | Dated note rows. |
-| `/notes/[slug]` | `app/notes/[slug]/page.tsx` | One note. Slug is the filename. |
-| `/notes/tag/[tag]` | `app/notes/tag/[tag]/page.tsx` | Notes with that tag. A tag with no visible notes is a 404. |
+| `/notes`, `/notes/[slug]`, `/notes/tag/[tag]` | `next.config.ts` `redirects` | Temporary (307) redirect to `https://medium.com/@jakerutter`. The on-site pages are not rendered. |
 | `/travel` | `app/travel/page.tsx` | Site 404 while `travelSectionPublic` is false. When that flag is true: vertical timeline of trips that have photographs, newest year first. |
 | `/travel/[slug]` | `app/travel/[slug]/page.tsx` | Site 404 while Travel is hidden. When public: album, only when the trip has at least one photo. Other slugs 404. `dynamicParams` is `false`. |
 | `/hello` | `app/hello/page.tsx` | Contact form. Header label is “Say hello”. |
-| `/feed.xml` | `app/feed.xml/route.ts` | RSS 2.0 of published notes. |
-| `/sitemap.xml` | `app/sitemap.ts` | Static routes, published notes, and published tags. Trip URLs are included only while Travel is public. |
+| `/feed.xml` | `next.config.ts` `redirects` | Temporary (307) redirect to Medium. It does not list notes. |
+| `/sitemap.xml` | `app/sitemap.ts` | Static routes. Trip URLs are included only while Travel is public. Notes and tags are omitted. |
 | `/robots.txt` | `app/robots.ts` | Allow `/`, sitemap `https://onerutter.com/sitemap.xml`. |
 | `/trip-photos/[slug]/[...file]` | `app/trip-photos/.../route.ts` | Site 404 while Travel is hidden. Otherwise serves a photo that sits beside `index.mdx`, after the GPS check. Prefer `public/travel/`. |
 
-Travel is off the public site. `travelSectionPublic` in `lib/site.ts` is `false`. While it stays false, do not add a link to Travel. `/travel` and `/travel/[slug]` render the site 404 (`app/not-found.tsx`). `/trip-photos/...` does the same. Prepared JPEGs under `/travel/<slug>/` are not served (`proxy.ts` answers 404 before `public/`). Those URLs are left out of `/sitemap.xml`. `/feed.xml` lists notes only and does not mention trips. Files in `content/trips/` and `public/travel/` stay in the repo. Set `travelSectionPublic` to `true` to publish the section again. Do not delete trip content to keep it hidden.
+Travel is off the public site. `travelSectionPublic` in `lib/site.ts` is `false`. While it stays false, do not add a link to Travel. `/travel` and `/travel/[slug]` render the site 404 (`app/not-found.tsx`). `/trip-photos/...` does the same. Prepared JPEGs under `/travel/<slug>/` are not served (`proxy.ts` answers 404 before `public/`). Those URLs are left out of `/sitemap.xml`. `/feed.xml` redirects to Medium and does not mention trips. Files in `content/trips/` and `public/travel/` stay in the repo. Set `travelSectionPublic` to `true` to publish the section again. Do not delete trip content to keep it hidden.
+
+Notes are off the public site. `notesUrl` in `lib/site.ts` is `https://medium.com/@jakerutter`. The header, the footer, and the 404 page label that link “Blog” and open it in a new tab. There is no notes section on the home page. `/notes`, `/notes/*`, and `/feed.xml` are temporary redirects (`permanent: false`, 307) to `notesUrl`. Do not render a note, list one on the home page, or add notes or tags to the sitemap or a feed. Files in `content/notes/` and covers in `public/note-covers/` stay in the repo. To publish on-site notes again, remove those redirects and restore the routes.
 
 ## Content rules
 
@@ -95,15 +95,17 @@ Travel is off the public site. `travelSectionPublic` in `lib/site.ts` is `false`
 - Do not invent trip details, captions, place names, or biographical facts. If a sentence needs a personal claim that is not already on the site, leave a placeholder or ask.
 - Do not put exact photo locations in alt text, captions, body copy, or image metadata. The build rejects a trip image that still has GPS. The only coordinates in the repo are `places` centroids: a country, capital, or region centre, at most two decimal places. Never a street address or the spot a photograph was taken.
 - Keep Jake's wording for the story. The about paragraphs and the “What draws me in” section in `app/story/page.tsx` are his. The year-by-year sentences in `lib/story.ts` are drafted and marked “Needs an edit” on the page. Do not silently rewrite either. The story page lists those entries newest year first.
-- Drafts stay out of production. `draft: true` is omitted from production HTML, `/feed.xml` (notes), and `/sitemap.xml`. Publishing is an explicit `draft: false`.
+- Drafts stay out of production. `draft: true` on a trip is omitted from production HTML and `/sitemap.xml`. Publishing is an explicit `draft: false`. On-site notes are not published at all; see Notes below.
 - Do not publish an email address or a `mailto:` link. `/hello` is how to reach Jake.
 - Light touch on operating detail. Team size, budget, site counts, and conversion figures stay off the page, as recorded in `PLAN.md`. The Story page shows one portrait, `public/jake-rutter.jpg`. No dark mode, résumé PDF, phone number, GPA, or GitHub link. Google Analytics 4 (`G-QFFMGPLB3J`) loads from the root layout only in production: `VERCEL_ENV` is `production`, or that variable is unset and `NODE_ENV` is `production`. Preview deploys do not load it.
 
-Drafts render when `lib/drafts.ts` says so: `SHOW_DRAFTS=true`, or `VERCEL_ENV=preview`, or `NODE_ENV` is not `production` (local `npm run dev`). A production build (`npm run build` / `npm start`, and the Vercel production deploy) omits them.
+Trip drafts render when `lib/drafts.ts` says so: `SHOW_DRAFTS=true`, or `VERCEL_ENV=preview`, or `NODE_ENV` is not `production` (local `npm run dev`). A production build (`npm run build` / `npm start`, and the Vercel production deploy) omits them. Note files are not rendered in any of those environments.
 
-`generateStaticParams` for notes returns published notes, and those pages are static. Note and tag routes leave `dynamicParams` at the default, so a preview request can still render a draft. Trip albums set `dynamicParams` to false, and `generateStaticParams` returns only published trips that have at least one photograph when `travelSectionPublic` is true. While that flag is false it returns no slugs, so every album URL is a 404. Any other slug, including a draft and a trip with no photographs, is a 404 in `next dev`, in `npm start`, and on Vercel. The `/travel` timeline lists a draft in dev and on preview only when Travel is public and that draft has photographs. The album route is dynamic (`ƒ` in `next build`) because the page reads `searchParams` for `?photo=`.
+Note and tag URLs are redirects in `next.config.ts`, not pages, so a preview does not render a note. Trip albums set `dynamicParams` to false, and `generateStaticParams` returns only published trips that have at least one photograph when `travelSectionPublic` is true. While that flag is false it returns no slugs, so every album URL is a 404. Any other slug, including a draft and a trip with no photographs, is a 404 in `next dev`, in `npm start`, and on Vercel. The `/travel` timeline lists a draft in dev and on preview only when Travel is public and that draft has photographs. The album route is dynamic (`ƒ` in `next build`) because the page reads `searchParams` for `?photo=`.
 
 ## Notes
+
+On-site notes are not rendered or linked. The public “Blog” link is `notesUrl`. The paragraphs below are the file format, kept so the section can be restored. Do not mount these pages while the redirects are in place.
 
 Path: `content/notes/<slug>.mdx`. The filename is the URL (`having-fun-with-grokbot.mdx` → `/notes/having-fun-with-grokbot`). Lowercase kebab-case. No date in the filename. A file whose name starts with `_` is ignored. Copy `content/notes/_template.mdx`. How-to: [docs/adding-a-note.md](docs/adding-a-note.md).
 

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { travelSectionPublic } from "@/lib/site";
+import { notesUrl, travelSectionPublic } from "@/lib/site";
 
 const links = [
   { href: "/story", label: "Story" },
   { href: "/lab", label: "Lab" },
-  { href: "/notes", label: "Notes" },
+  { href: notesUrl, label: "Blog", external: true },
   { href: "/travel", label: "Travel" },
 ] as const;
 
@@ -25,6 +25,19 @@ export function SiteHeader() {
         </Link>
         <nav className="nav" aria-label="Primary">
           {visibleLinks.map((link) => {
+            if ("external" in link && link.external) {
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.label}, opens in a new tab`}
+                >
+                  {link.label}
+                </a>
+              );
+            }
             const current = path === link.href || path.startsWith(`${link.href}/`);
             return (
               <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>

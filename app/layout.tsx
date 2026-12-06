@@ -36,11 +36,6 @@ export const metadata: Metadata = {
   description: siteDescription,
   applicationName: "Jake Rutter",
   authors: [{ name: "Jake Rutter", url: siteUrl }],
-  alternates: {
-    types: {
-      "application/rss+xml": "/feed.xml",
-    },
-  },
   openGraph: {
     type: "website",
     locale: "en_GB",

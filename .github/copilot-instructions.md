@@ -6,7 +6,7 @@ onerutter.com is Jake Rutter's personal site. Next.js 16.4.3 (App Router), React
 
 Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`.
 
-- Notes: `content/notes/<slug>.mdx`. Required frontmatter: `title`, `date` (the day the note was added, `YYYY-MM-DD`), `summary`, `tags`, `draft`. Every new note also ships with an illustrated SVG at `public/note-covers/` (`cover` and `coverAlt`). Files starting with `_` are ignored.
+- Notes stay in the repo and off the public site. `notesUrl` in `lib/site.ts` is `https://medium.com/@jakerutter`. The header, footer, and 404 label is “Blog” and opens that URL in a new tab. `/notes`, `/notes/*`, and `/feed.xml` are temporary redirects to the same URL. Do not render the MDX or add it to the home page, sitemap, or a feed. Files: `content/notes/<slug>.mdx` and `public/note-covers/`. Files starting with `_` are ignored.
 - Travel is hidden while `travelSectionPublic` in `lib/site.ts` is false. Do not link to `/travel`. Set the flag to true to publish it again. Trip files stay in the repo.
 - Trips: `content/trips/<slug>/index.mdx`. Required: `title`, `draft`. `places` is optional (country or city centroids, at most two decimal places, never an exact spot) and is not shown. Dates are optional `YYYY-MM-DD` or `YYYY-MM` and display as a month and year. `/travel` lists a trip only once it has photographs. Usual 3, maximum 10, prepared with `node scripts/prepare-trip-photos.mjs`. Watermark defaults on; `--no-watermark` skips it.
 - Do not invent biographical facts, trip details, captions, or place names. Do not mention a planned move. Do not expose exact photo locations. Keep drafts out of production. Keep Jake's story wording.
