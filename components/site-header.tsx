@@ -7,7 +7,7 @@ import { notesUrl, travelSectionPublic } from "@/lib/site";
 const links = [
   { href: "/story", label: "Story" },
   { href: "/lab", label: "Lab" },
-  { href: notesUrl, label: "Notes", external: true },
+  { href: notesUrl, label: "Blog", external: true },
   { href: "/travel", label: "Travel" },
 ] as const;
 

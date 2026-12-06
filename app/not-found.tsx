@@ -10,8 +10,8 @@ export default function NotFound() {
         <p className="deck">The link is old, or that page was never here.</p>
         <p className="hero-links">
           <Link href="/">→ Home</Link>
-          <a href={notesUrl} target="_blank" rel="noopener noreferrer" aria-label="Notes, opens in a new tab">
-            → Notes
+          <a href={notesUrl} target="_blank" rel="noopener noreferrer" aria-label="Blog, opens in a new tab">
+            → Blog
           </a>
         </p>
       </div>

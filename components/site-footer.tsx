@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profiles } from "@/lib/site";
+import { notesUrl, profiles } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -15,7 +15,13 @@ export function SiteFooter() {
         <ul className="footer-links">
           {profiles.map((profile) => (
             <li key={profile.href}>
-              <a href={profile.href} rel="noopener noreferrer">
+              <a
+                href={profile.href}
+                rel="noopener noreferrer"
+                {...(profile.href === notesUrl
+                  ? { target: "_blank", "aria-label": "Blog, opens in a new tab" }
+                  : {})}
+              >
                 {profile.label}
               </a>
             </li>

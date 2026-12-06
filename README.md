@@ -28,7 +28,7 @@ npm start
 
 `npm run lint` is ESLint. `npm run typecheck` is `tsc --noEmit`.
 
-On-site notes are not published. The Notes link and `/notes` (including note and tag URLs) go to [Medium](https://medium.com/@jakerutter). `/feed.xml` redirects there too. The MDX files and covers stay in the repo. Draft trips are visible when `NODE_ENV` is not `production` (so, during `npm run dev`) and on Vercel preview deployments. A draft trip is omitted from the production site and `/sitemap.xml`.
+On-site notes are not published. The Blog link and `/notes` (including note and tag URLs) go to [Medium](https://medium.com/@jakerutter). `/feed.xml` redirects there too. The MDX files and covers stay in the repo. Draft trips are visible when `NODE_ENV` is not `production` (so, during `npm run dev`) and on Vercel preview deployments. A draft trip is omitted from the production site and `/sitemap.xml`.
 
 Travel is hidden while `travelSectionPublic` in `lib/site.ts` is `false`. `/travel`, album URLs, and the photo files under `/travel/<slug>/` are 404s, and they are left out of `/sitemap.xml`. Trip files and photographs stay in the repo. Set that flag to `true` to publish the section again. When it is public, a draft trip with photographs is listed on `/travel` in dev and on preview, and a trip with no photographs stays off the index, the sitemap, and its album URL.
 

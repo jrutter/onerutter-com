@@ -2,7 +2,8 @@ export const siteUrl = "https://onerutter.com";
 
 /**
  * On-site notes stay in the repo and off the public site.
- * The header, the 404 page, and the `/notes` redirects use this URL.
+ * The header, the footer, the 404 page, and the `/notes` redirects use this URL.
+ * The visible label is “Blog”.
  * Files in `content/notes/` and `public/note-covers/` are kept.
  */
 export const notesUrl = "https://medium.com/@jakerutter";
@@ -23,7 +24,7 @@ export const siteDescription =
 
 export const profiles = [
   { href: "https://www.linkedin.com/in/jakerutter/", label: "LinkedIn" },
-  { href: "https://jakerutter.medium.com/", label: "Medium" },
+  { href: notesUrl, label: "Blog" },
   { href: "https://jakerutter.substack.com/", label: "Substack" },
   { href: "https://twitter.com/jakerutter", label: "X" },
 ] as const;

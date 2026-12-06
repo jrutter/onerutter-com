@@ -87,7 +87,7 @@ node scripts/prepare-trip-photos.mjs <slug> <folder> --no-watermark
 
 Travel is off the public site. `travelSectionPublic` in `lib/site.ts` is `false`. While it stays false, do not add a link to Travel. `/travel` and `/travel/[slug]` render the site 404 (`app/not-found.tsx`). `/trip-photos/...` does the same. Prepared JPEGs under `/travel/<slug>/` are not served (`proxy.ts` answers 404 before `public/`). Those URLs are left out of `/sitemap.xml`. `/feed.xml` redirects to Medium and does not mention trips. Files in `content/trips/` and `public/travel/` stay in the repo. Set `travelSectionPublic` to `true` to publish the section again. Do not delete trip content to keep it hidden.
 
-Notes are off the public site. `notesUrl` in `lib/site.ts` is `https://medium.com/@jakerutter`. The header and the 404 page label that link “Notes” and open it in a new tab. There is no notes section on the home page. `/notes`, `/notes/*`, and `/feed.xml` are temporary redirects (`permanent: false`, 307) to `notesUrl`. Do not render a note, list one on the home page, or add notes or tags to the sitemap or a feed. Files in `content/notes/` and covers in `public/note-covers/` stay in the repo. To publish on-site notes again, remove those redirects and restore the routes.
+Notes are off the public site. `notesUrl` in `lib/site.ts` is `https://medium.com/@jakerutter`. The header, the footer, and the 404 page label that link “Blog” and open it in a new tab. There is no notes section on the home page. `/notes`, `/notes/*`, and `/feed.xml` are temporary redirects (`permanent: false`, 307) to `notesUrl`. Do not render a note, list one on the home page, or add notes or tags to the sitemap or a feed. Files in `content/notes/` and covers in `public/note-covers/` stay in the repo. To publish on-site notes again, remove those redirects and restore the routes.
 
 ## Content rules
 
@@ -105,7 +105,7 @@ Note and tag URLs are redirects in `next.config.ts`, not pages, so a preview doe
 
 ## Notes
 
-On-site notes are not rendered or linked. The public “Notes” link is `notesUrl`. The paragraphs below are the file format, kept so the section can be restored. Do not mount these pages while the redirects are in place.
+On-site notes are not rendered or linked. The public “Blog” link is `notesUrl`. The paragraphs below are the file format, kept so the section can be restored. Do not mount these pages while the redirects are in place.
 
 Path: `content/notes/<slug>.mdx`. The filename is the URL (`having-fun-with-grokbot.mdx` → `/notes/having-fun-with-grokbot`). Lowercase kebab-case. No date in the filename. A file whose name starts with `_` is ignored. Copy `content/notes/_template.mdx`. How-to: [docs/adding-a-note.md](docs/adding-a-note.md).
 
