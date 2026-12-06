@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { notesUrl } from "./lib/site";
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -8,6 +9,22 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // Temporary so the on-site notes can come back. `permanent: false` is a 307.
+  // `/notes/:path*` matches `/notes` and everything under it, including tags.
+  redirects() {
+    return [
+      {
+        source: "/notes/:path*",
+        destination: notesUrl,
+        permanent: false,
+      },
+      {
+        source: "/feed.xml",
+        destination: notesUrl,
+        permanent: false,
+      },
+    ];
   },
 };
 

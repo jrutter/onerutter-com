@@ -99,6 +99,11 @@ function readNote(fileName: string): Note {
   return note;
 }
 
+/** Parse every note so a bad file fails the build. Callers must not publish the result. */
+export function readNotesForBuildCheck() {
+  return allNotes();
+}
+
 function allNotes() {
   if (!fs.existsSync(notesDir)) return [];
   return fs

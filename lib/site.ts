@@ -1,6 +1,13 @@
 export const siteUrl = "https://onerutter.com";
 
 /**
+ * On-site notes stay in the repo and off the public site.
+ * The header, the 404 page, and the `/notes` redirects use this URL.
+ * Files in `content/notes/` and `public/note-covers/` are kept.
+ */
+export const notesUrl = "https://medium.com/@jakerutter";
+
+/**
  * Travel stays in the repo and off the public site while this is false.
  * Trip files (`content/trips/`) and photographs (`public/travel/`) are kept.
  * Set this to true to restore the header link, the Story “See my travels”

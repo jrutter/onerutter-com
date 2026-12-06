@@ -11,12 +11,12 @@ coverAlt: What the illustration shows.
 # image: ./images/example.png   # optional; the generated social card does not read this
 ---
 
-The filename is the URL slug: `content/notes/this-file-name.mdx` becomes `/notes/this-file-name`.
+The filename is the slug: `content/notes/this-file-name.mdx`. `/notes/this-file-name` redirects to Medium and does not render this file.
 
-Do not put a date in the filename. `date` is the day the note was added. The site shows it as “Added 1 Nov 2026”.
+Do not put a date in the filename. `date` is the day the note was added.
 
 Every new note ships with an illustrated SVG at `public/note-covers/<slug>.svg`, in the site’s style (flat shapes, the Lab and paper palette, like the covers already in that folder), and with `cover` and `coverAlt` in the frontmatter.
 
-Keep `draft: true` until Jake wants it public. A draft is visible in local development and on Vercel preview deploys, and it is left out of production, the RSS feed, and the sitemap.
+Keep `draft: true`. On-site notes are not published. The file stays out of the site, the RSS feed, and the sitemap.
 
 Write about technology, one of the apps, or something Jake is exploring. Do not invent biographical facts. If a sentence needs a personal claim that is not already published, mark it as a placeholder or ask.
