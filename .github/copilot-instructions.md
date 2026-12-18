@@ -2,7 +2,7 @@
 
 See [AGENTS.md](../AGENTS.md). That file is the canonical guide. Follow it when this summary and the code disagree.
 
-onerutter.com is Jake Rutter's personal site. Next.js 16.4.3 (App Router), React 19.3, TypeScript 5.9, Tailwind CSS 4, MDX via `gray-matter` and `next-mdx-remote`. Vercel deploys `main` to production and opens a preview for each pull request.
+onerutter.com is Jake Rutter's personal site. Next.js 16.5.2 (App Router), React 19.3, TypeScript 5.9, Tailwind CSS 4, MDX via `gray-matter` and `next-mdx-remote`. Vercel deploys `main` to production and opens a preview for each pull request. Cloudflare Workers setup is in `docs/cloudflare.md`.
 
 Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`.
 

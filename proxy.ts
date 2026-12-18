@@ -34,6 +34,10 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
+  if (pathname === "/trip-photos" || pathname.startsWith("/trip-photos/")) {
+    return new NextResponse(null, { status: 404, headers: { "X-Robots-Tag": "noindex" } });
+  }
+
   if (isHiddenTravelFile(pathname, searchParams)) {
     return new NextResponse(null, { status: 404, headers: { "X-Robots-Tag": "noindex" } });
   }
@@ -41,5 +45,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/travel", "/travel/:path*", "/_next/image"],
+  matcher: ["/travel", "/travel/:path*", "/trip-photos", "/trip-photos/:path*", "/_next/image"],
 };

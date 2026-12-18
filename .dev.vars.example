@@ -1,0 +1,3 @@
+# Local OpenNext / Wrangler preview. Copy to `.dev.vars` (gitignored).
+# Selects which Next.js `.env*` files the Worker preview loads.
+NEXTJS_ENV=development
