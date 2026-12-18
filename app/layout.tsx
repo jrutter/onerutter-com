@@ -5,13 +5,12 @@ import type { Metadata } from "next";
 import { Outfit, Source_Serif_4 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { isProductionSite } from "@/lib/deploy-env";
 import { siteDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Preview builds also set NODE_ENV to production. When VERCEL_ENV is set, only production may load GA4.
-const loadGoogleAnalytics =
-  process.env.VERCEL_ENV === "production" ||
-  (process.env.NODE_ENV === "production" && process.env.VERCEL_ENV === undefined);
+// Preview builds also set NODE_ENV to production. Only the live site loads GA4.
+const loadGoogleAnalytics = isProductionSite();
 
 const outfit = Outfit({
   subsets: ["latin"],

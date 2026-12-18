@@ -1,6 +1,6 @@
 # onerutter.com
 
-Personal site for Jake Rutter. Next.js (App Router) and TypeScript, deployed on Vercel. The canonical URL is `https://onerutter.com`.
+Personal site for Jake Rutter. Next.js (App Router) and TypeScript, deployed on Vercel. The canonical URL is `https://onerutter.com`. Cloudflare Workers setup lives in [docs/cloudflare.md](docs/cloudflare.md); Vercel remains the live host.
 
 Agents should start at [AGENTS.md](AGENTS.md). That file is the canonical guide: stack, commands, routes, content model, and the rules for notes, trips, and copy. How-tos:
 
@@ -24,9 +24,11 @@ npm run lint
 npm run typecheck
 npm run build
 npm start
+npm run cf:build
+npm run preview
 ```
 
-`npm run lint` is ESLint. `npm run typecheck` is `tsc --noEmit`.
+`npm run lint` is ESLint. `npm run typecheck` is `tsc --noEmit`. `npm run cf:build` is the OpenNext Cloudflare build. `npm run preview` serves that build locally and does not deploy.
 
 On-site notes are not published. The Blog link and `/notes` (including note and tag URLs) go to [Medium](https://medium.com/@jakerutter). `/feed.xml` redirects there too. The MDX files and covers stay in the repo. Draft trips are visible when `NODE_ENV` is not `production` (so, during `npm run dev`) and on Vercel preview deployments. A draft trip is omitted from the production site and `/sitemap.xml`.
 

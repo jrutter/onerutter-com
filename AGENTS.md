@@ -24,12 +24,13 @@ Versions are the ones installed from `package-lock.json`.
 
 | Piece | Version | Role |
 | --- | --- | --- |
-| Next.js | 16.4.3 | App Router. Read `node_modules/next/dist/docs/` before using a Next API. |
-| `@next/third-parties` | 16.4.3 | Google Analytics 4 in the root layout. Production only. |
+| Next.js | 16.5.2 | App Router. Read `node_modules/next/dist/docs/` before using a Next API. |
+| `@next/third-parties` | 16.5.2 | Google Analytics 4 in the root layout. Production only. |
+| `@opennextjs/cloudflare` | 1.21.2 | Builds the Next.js output for Cloudflare Workers. Vercel still runs `next build`. |
 | React / React DOM | 19.3.0 | Server Components by default. `"use client"` only where the file already needs it. |
 | TypeScript | 5.9.3 | `strict: true`. Path alias `@/*` → repo root. |
 | Tailwind CSS | 4.3.3 | Loaded from `app/globals.css` via `@import "tailwindcss"` and `@tailwindcss/turbopack` in `next.config.ts`. Page chrome is custom CSS in that file, not a component library. |
-| ESLint | 9.39.5 | `eslint-config-next` 16.4.3 (`eslint.config.mjs`). |
+| ESLint | 9.39.5 | `eslint-config-next` 16.5.2 (`eslint.config.mjs`). |
 | MDX | `gray-matter` 4.0.3, `next-mdx-remote` 6.0.0 | Notes and trips are read at build time with `gray-matter`, rendered with `next-mdx-remote/rsc`. |
 | sharp | 0.35.5 | Trip photo resize, watermark, and the GPS check. |
 
@@ -44,6 +45,8 @@ npm run build     # next build. Fails on bad frontmatter, a centroid finer than 
 npm start         # next start, after a build.
 npm run lint      # eslint
 npm run typecheck # tsc --noEmit
+npm run cf:build  # OpenNext build for Cloudflare Workers. Runs `next build` first.
+npm run preview   # OpenNext build, then a local Wrangler preview. Does not deploy.
 ```
 
 Trip photographs:
@@ -85,7 +88,7 @@ node scripts/prepare-trip-photos.mjs <slug> <folder> --no-watermark
 | `/robots.txt` | `app/robots.ts` | Allow `/`, sitemap `https://onerutter.com/sitemap.xml`. |
 | `/trip-photos/[slug]/[...file]` | `app/trip-photos/.../route.ts` | Site 404 while Travel is hidden. Otherwise serves a photo that sits beside `index.mdx`, after the GPS check. Prefer `public/travel/`. |
 
-Travel is off the public site. `travelSectionPublic` in `lib/site.ts` is `false`. While it stays false, do not add a link to Travel. `/travel` and `/travel/[slug]` render the site 404 (`app/not-found.tsx`). `/trip-photos/...` does the same. Prepared JPEGs under `/travel/<slug>/` are not served (`proxy.ts` answers 404 before `public/`). Those URLs are left out of `/sitemap.xml`. `/feed.xml` redirects to Medium and does not mention trips. Files in `content/trips/` and `public/travel/` stay in the repo. Set `travelSectionPublic` to `true` to publish the section again. Do not delete trip content to keep it hidden.
+Travel is off the public site. `travelSectionPublic` in `lib/site.ts` is `false`. While it stays false, do not add a link to Travel. `/travel` and `/travel/[slug]` render the site 404 (`app/not-found.tsx`). `/trip-photos/...` does the same. Prepared JPEGs under `/travel/<slug>/` are not served (`proxy.ts` answers 404 before `public/`). On Cloudflare, `wrangler.jsonc` sets `run_worker_first` for those photo paths so the Worker, and `proxy.ts`, run before static assets. Those URLs are left out of `/sitemap.xml`. `/feed.xml` redirects to Medium and does not mention trips. Files in `content/trips/` and `public/travel/` stay in the repo. Set `travelSectionPublic` to `true` to publish the section again. Do not delete trip content to keep it hidden.
 
 Notes are off the public site. `notesUrl` in `lib/site.ts` is `https://medium.com/@jakerutter`. The header, the footer, and the 404 page label that link “Blog” and open it in a new tab. There is no notes section on the home page. `/notes`, `/notes/*`, and `/feed.xml` are temporary redirects (`permanent: false`, 307) to `notesUrl`. Do not render a note, list one on the home page, or add notes or tags to the sitemap or a feed. Files in `content/notes/` and covers in `public/note-covers/` stay in the repo. To publish on-site notes again, remove those redirects and restore the routes.
 
@@ -97,9 +100,9 @@ Notes are off the public site. `notesUrl` in `lib/site.ts` is `https://medium.co
 - Keep Jake's wording for the story. The about paragraphs and the “What draws me in” section in `app/story/page.tsx` are his. The year-by-year sentences in `lib/story.ts` are drafted and marked “Needs an edit” on the page. Do not silently rewrite either. The story page lists those entries newest year first.
 - Drafts stay out of production. `draft: true` on a trip is omitted from production HTML and `/sitemap.xml`. Publishing is an explicit `draft: false`. On-site notes are not published at all; see Notes below.
 - Do not publish an email address or a `mailto:` link. `/hello` is how to reach Jake.
-- Light touch on operating detail. Team size, budget, site counts, and conversion figures stay off the page, as recorded in `PLAN.md`. The Story page shows one portrait, `public/jake-rutter.jpg`. No dark mode, résumé PDF, phone number, GPA, or GitHub link. Google Analytics 4 (`G-QFFMGPLB3J`) loads from the root layout only in production: `VERCEL_ENV` is `production`, or that variable is unset and `NODE_ENV` is `production`. Preview deploys do not load it.
+- Light touch on operating detail. Team size, budget, site counts, and conversion figures stay off the page, as recorded in `PLAN.md`. The Story page shows one portrait, `public/jake-rutter.jpg`. No dark mode, résumé PDF, phone number, GPA, or GitHub link. Google Analytics 4 (`G-QFFMGPLB3J`) loads from the root layout only on the live site (`isProductionSite` in `lib/deploy-env.ts`). On Vercel that is `VERCEL_ENV=production`, or `VERCEL_ENV` unset and `NODE_ENV` production. On Cloudflare set `SITE_ENV=production` for the live Worker and `SITE_ENV=preview` for preview builds. Preview deploys do not load it.
 
-Trip drafts render when `lib/drafts.ts` says so: `SHOW_DRAFTS=true`, or `VERCEL_ENV=preview`, or `NODE_ENV` is not `production` (local `npm run dev`). A production build (`npm run build` / `npm start`, and the Vercel production deploy) omits them. Note files are not rendered in any of those environments.
+Trip drafts render when `lib/drafts.ts` says so: `SHOW_DRAFTS=true`, or `VERCEL_ENV=preview`, or `SITE_ENV=preview`, or `NODE_ENV` is not `production` (local `npm run dev`). A production build (`npm run build` / `npm start`, the Vercel production deploy, and a Cloudflare production build with `SITE_ENV=production`) omits them. Note files are not rendered in any of those environments.
 
 Note and tag URLs are redirects in `next.config.ts`, not pages, so a preview does not render a note. Trip albums set `dynamicParams` to false, and `generateStaticParams` returns only published trips that have at least one photograph when `travelSectionPublic` is true. While that flag is false it returns no slugs, so every album URL is a 404. Any other slug, including a draft and a trip with no photographs, is a 404 in `next dev`, in `npm start`, and on Vercel. The `/travel` timeline lists a draft in dev and on preview only when Travel is public and that draft has photographs. The album route is dynamic (`ƒ` in `next build`) because the page reads `searchParams` for `?photo=`.
 
@@ -239,13 +242,15 @@ Light only (`color-scheme: light`). Home headline is the gradient from Thames de
 | `CONTACT_FROM_EMAIL` | yes | Sender Resend will accept. Same shape. The domain has to be verified in Resend. |
 | `SHOW_DRAFTS` | no | `true` forces drafts to render. Preview and `next dev` already show them. |
 
-Set the three required variables in Vercel for Production and Preview, and locally in `.env.local` (gitignored). See `.env.example`. The page still renders when they are missing. A submit then shows “I can't send notes from here yet. Please try again later.”
+Set the three required variables in Vercel for Production and Preview, and locally in `.env.local` (gitignored). On Cloudflare they are Worker secrets or variables, listed in [docs/cloudflare.md](docs/cloudflare.md). See `.env.example`. The page still renders when they are missing. A submit then shows “I can't send notes from here yet. Please try again later.”
 
 The honeypot is the field `hp_field`, hidden, `tabIndex={-1}`, `autoComplete="off"`. If it is non-empty, the action returns success and does not send. Name is limited to 80 characters, email to 254, message to 5000.
 
 ## Deploy
 
-Vercel, no `vercel.json` and no extra framework config. Production auto-deploys `main`. Each pull request gets a preview deployment. Preview builds set `VERCEL_ENV=preview`, which is what makes drafts visible for review. Production omits drafts.
+Vercel is the live host. No `vercel.json` and no extra framework config. Production auto-deploys `main`. Each pull request gets a preview deployment. Preview builds set `VERCEL_ENV=preview`, which is what makes drafts visible for review. Production omits drafts.
+
+Cloudflare Workers can run the same app through OpenNext (`wrangler.jsonc`, `open-next.config.ts`). That path is not the live host until a later DNS change. `npm run build` remains the Vercel build. How-to: [docs/cloudflare.md](docs/cloudflare.md).
 
 ## Pull requests
 

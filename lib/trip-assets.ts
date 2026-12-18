@@ -1,7 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import sharp from "sharp";
 import { assertNoGps } from "@/lib/gps";
+
+async function loadSharp() {
+  // Native addon. Fine in Node during `next build`. Cloudflare Workers cannot load it,
+  // so keep the import off the module path used by hidden travel 404s.
+  return (await import("sharp")).default;
+}
 
 const allowed = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 
@@ -68,6 +73,7 @@ export async function assertTripImage(filePath: string) {
     throw new Error(`${filePath} must be a JPEG, PNG, WebP, or AVIF. Run node scripts/prepare-trip-photos.mjs.`);
   }
 
+  const sharp = await loadSharp();
   const meta = await sharp(filePath, { failOn: "none" }).metadata();
   assertNoGps(filePath, meta.exif, meta.xmp);
   const width = meta.autoOrient?.width ?? meta.width;
@@ -78,6 +84,7 @@ export async function assertTripImage(filePath: string) {
 
 export async function inspectTripImage(filePath: string) {
   const { width, height } = await assertTripImage(filePath);
+  const sharp = await loadSharp();
   const blur = await sharp(filePath, { failOn: "none" })
     .rotate()
     .resize(16, 16, { fit: "inside" })

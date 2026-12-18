@@ -2,7 +2,7 @@
 
 Read [AGENTS.md](AGENTS.md) before editing. It is the canonical guide for this repo. This file is only a pointer.
 
-onerutter.com is Jake Rutter's personal site: Next.js 16.4.3 App Router, React 19, TypeScript, MDX content, deployed on Vercel from `main`.
+onerutter.com is Jake Rutter's personal site: Next.js 16.5.2 App Router, React 19, TypeScript, MDX content, deployed on Vercel from `main`. Cloudflare Workers setup is in `docs/cloudflare.md` and is not the live host.
 
 ```bash
 npm install
