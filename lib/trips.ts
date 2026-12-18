@@ -3,10 +3,13 @@ import path from "node:path";
 import matter from "gray-matter";
 import { asDateString } from "@/lib/dates";
 import { draftsAreVisible } from "@/lib/drafts";
+import { existingPath } from "@/lib/fs-root";
 import { inspectTripImage, isTripSlug, resolveTripImage } from "@/lib/trip-assets";
 import { isTripPhotoPosition, type TripPhoto, type TripPhotoPosition } from "@/lib/trip-types";
 
-const tripsDir = path.join(process.cwd(), "content/trips");
+function tripsDir() {
+  return existingPath(path.join(process.cwd(), "content/trips"), "content/trips");
+}
 
 export type Trip = {
   slug: string;
@@ -181,7 +184,7 @@ function readPhotos(value: unknown, file: string): PhotoInput[] {
 
 async function readTrip(slug: string): Promise<Trip> {
   const file = `content/trips/${slug}/index.mdx`;
-  const filePath = path.join(tripsDir, slug, "index.mdx");
+  const filePath = path.join(tripsDir(), slug, "index.mdx");
   if (!fs.existsSync(filePath)) throw new Error(`${file} is missing`);
 
   const raw = fs.readFileSync(filePath, "utf8");
@@ -258,9 +261,9 @@ async function readTrip(slug: string): Promise<Trip> {
 }
 
 function tripSlugs() {
-  if (!fs.existsSync(tripsDir)) return [];
+  if (!fs.existsSync(tripsDir())) return [];
   return fs
-    .readdirSync(tripsDir, { withFileTypes: true })
+    .readdirSync(tripsDir(), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
     .map((entry) => entry.name);
 }

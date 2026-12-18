@@ -7,10 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:cloudflare": "ONERUTTER_PREVIEW=true opennextjs-cloudflare build",
+    "preview:cloudflare": "ONERUTTER_PREVIEW=true opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy:cloudflare": "ONERUTTER_PREVIEW=true opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.3",
+    "@opennextjs/cloudflare": "1.20.15",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "gray-matter": "^4.0.3",
@@ -28,6 +32,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.176.0"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "onerutter-com",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  },
+  // Content, fonts, and trip photographs are read with node:fs at request time.
+  // Include them in the Worker bundle so `/bundle/...` exists.
+  "find_additional_modules": true,
+  "base_dir": ".",
+  "preserve_file_names": true,
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["content/**/*.md", "content/**/*.mdx"],
+      "fallthrough": true
+    },
+    {
+      "type": "Data",
+      "globs": [
+        "mockups/fonts/outfit-600.ttf",
+        "public/note-covers/**",
+        "public/travel/**/*.jpg",
+        "public/jake-rutter.jpg"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // Hidden Travel photographs live in public/ and would otherwise skip proxy.ts.
+    "run_worker_first": ["/travel/*", "/_next/image"]
+  },
+  "vars": {
+    // Preview alongside Vercel. Do not attach onerutter.com here.
+    // Not named CLOUDFLARE_ENV: Wrangler treats that as a Wrangler environment name.
+    "ONERUTTER_PREVIEW": "true"
+  }
+}

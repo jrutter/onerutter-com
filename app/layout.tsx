@@ -9,9 +9,11 @@ import { siteDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Preview builds also set NODE_ENV to production. When VERCEL_ENV is set, only production may load GA4.
+// Cloudflare preview sets ONERUTTER_PREVIEW=true so a workers.dev deploy does not load GA4.
 const loadGoogleAnalytics =
-  process.env.VERCEL_ENV === "production" ||
-  (process.env.NODE_ENV === "production" && process.env.VERCEL_ENV === undefined);
+  process.env.ONERUTTER_PREVIEW !== "true" &&
+  (process.env.VERCEL_ENV === "production" ||
+    (process.env.NODE_ENV === "production" && process.env.VERCEL_ENV === undefined));
 
 const outfit = Outfit({
   subsets: ["latin"],

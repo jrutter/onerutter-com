@@ -3,10 +3,13 @@ import path from "node:path";
 import matter from "gray-matter";
 import { asDateString } from "@/lib/dates";
 import { draftsAreVisible } from "@/lib/drafts";
+import { existingPath } from "@/lib/fs-root";
 
 export { draftsAreVisible };
 
-const notesDir = path.join(process.cwd(), "content/notes");
+function notesDir() {
+  return existingPath(path.join(process.cwd(), "content/notes"), "content/notes");
+}
 
 const coverExtensions = new Set([".svg", ".webp", ".jpg", ".jpeg", ".png", ".avif", ".gif"]);
 
@@ -35,7 +38,7 @@ function readCover(fileName: string, value: unknown) {
   if (!coverExtensions.has(extension)) {
     throw new Error(`${fileName}: cover must be an svg, webp, jpg, png, avif, or gif`);
   }
-  const publicDir = path.resolve(process.cwd(), "public");
+  const publicDir = path.resolve(existingPath(path.join(process.cwd(), "public"), "public"));
   const resolved = path.resolve(publicDir, value.slice(1));
   const relative = path.relative(publicDir, resolved);
   if (relative.startsWith("..") || path.isAbsolute(relative)) {
@@ -48,7 +51,7 @@ function readCover(fileName: string, value: unknown) {
 }
 
 function readNote(fileName: string): Note {
-  const filePath = path.join(notesDir, fileName);
+  const filePath = path.join(notesDir(), fileName);
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
   const slug = fileName.replace(/\.mdx$/, "");
@@ -105,9 +108,9 @@ export function readNotesForBuildCheck() {
 }
 
 function allNotes() {
-  if (!fs.existsSync(notesDir)) return [];
+  if (!fs.existsSync(notesDir())) return [];
   return fs
-    .readdirSync(notesDir)
+    .readdirSync(notesDir())
     .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
     .map(readNote)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));

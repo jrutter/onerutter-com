@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { notesUrl } from "./lib/site";
 
 const nextConfig: NextConfig = {
@@ -29,3 +30,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Local `next dev` only. Production `next build` on Vercel is unchanged.
+initOpenNextCloudflareForDev();
