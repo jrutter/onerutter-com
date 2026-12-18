@@ -97,9 +97,9 @@ Notes are off the public site. `notesUrl` in `lib/site.ts` is `https://medium.co
 - Keep Jake's wording for the story. The about paragraphs and the “What draws me in” section in `app/story/page.tsx` are his. The year-by-year sentences in `lib/story.ts` are drafted and marked “Needs an edit” on the page. Do not silently rewrite either. The story page lists those entries newest year first.
 - Drafts stay out of production. `draft: true` on a trip is omitted from production HTML and `/sitemap.xml`. Publishing is an explicit `draft: false`. On-site notes are not published at all; see Notes below.
 - Do not publish an email address or a `mailto:` link. `/hello` is how to reach Jake.
-- Light touch on operating detail. Team size, budget, site counts, and conversion figures stay off the page, as recorded in `PLAN.md`. The Story page shows one portrait, `public/jake-rutter.jpg`. No dark mode, résumé PDF, phone number, GPA, or GitHub link. Google Analytics 4 (`G-QFFMGPLB3J`) loads from the root layout only in production: `VERCEL_ENV` is `production`, or that variable is unset and `NODE_ENV` is `production`. Preview deploys do not load it.
+- Light touch on operating detail. Team size, budget, site counts, and conversion figures stay off the page, as recorded in `PLAN.md`. The Story page shows one portrait, `public/jake-rutter.jpg`. No dark mode, résumé PDF, phone number, GPA, or GitHub link. Google Analytics 4 (`G-QFFMGPLB3J`) loads from the root layout only in production: `VERCEL_ENV` is `production`, or that variable is unset and `NODE_ENV` is `production`. Preview deploys do not load it. A Cloudflare preview sets `ONERUTTER_PREVIEW=true`, which also keeps GA4 off.
 
-Trip drafts render when `lib/drafts.ts` says so: `SHOW_DRAFTS=true`, or `VERCEL_ENV=preview`, or `NODE_ENV` is not `production` (local `npm run dev`). A production build (`npm run build` / `npm start`, and the Vercel production deploy) omits them. Note files are not rendered in any of those environments.
+Trip drafts render when `lib/drafts.ts` says so: `SHOW_DRAFTS=true`, or `VERCEL_ENV=preview`, or `ONERUTTER_PREVIEW=true`, or `NODE_ENV` is not `production` (local `npm run dev`). A production build (`npm run build` / `npm start`, and the Vercel production deploy) omits them. Note files are not rendered in any of those environments.
 
 Note and tag URLs are redirects in `next.config.ts`, not pages, so a preview does not render a note. Trip albums set `dynamicParams` to false, and `generateStaticParams` returns only published trips that have at least one photograph when `travelSectionPublic` is true. While that flag is false it returns no slugs, so every album URL is a 404. Any other slug, including a draft and a trip with no photographs, is a 404 in `next dev`, in `npm start`, and on Vercel. The `/travel` timeline lists a draft in dev and on preview only when Travel is public and that draft has photographs. The album route is dynamic (`ƒ` in `next build`) because the page reads `searchParams` for `?photo=`.
 
@@ -246,6 +246,8 @@ The honeypot is the field `hp_field`, hidden, `tabIndex={-1}`, `autoComplete="of
 ## Deploy
 
 Vercel, no `vercel.json` and no extra framework config. Production auto-deploys `main`. Each pull request gets a preview deployment. Preview builds set `VERCEL_ENV=preview`, which is what makes drafts visible for review. Production omits drafts.
+
+Cloudflare Workers is a second, optional host. `npm run build` stays `next build` for Vercel. `npm run build:cloudflare` uses OpenNext (`@opennextjs/cloudflare` 1.20.15) and Wrangler. Do not attach `onerutter.com` or change DNS from that path. Details: [docs/cloudflare.md](docs/cloudflare.md).
 
 ## Pull requests
 

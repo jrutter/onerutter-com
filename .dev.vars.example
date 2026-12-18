@@ -1,0 +1,4 @@
+# Local OpenNext / Wrangler preview. Copy to .dev.vars (gitignored).
+# Next.js still reads .env.local for `next dev`.
+NEXTJS_ENV=development
+ONERUTTER_PREVIEW=true

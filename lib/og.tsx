@@ -1,12 +1,15 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
+import path from "node:path";
+import { existingPath } from "@/lib/fs-root";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 export async function renderOg({ title, kicker }: { title: string; kicker: string }) {
-  const font = await readFile(path.join(process.cwd(), "mockups/fonts/outfit-600.ttf"));
+  const font = await readFile(
+    existingPath(path.join(process.cwd(), "mockups/fonts/outfit-600.ttf"), "mockups/fonts/outfit-600.ttf"),
+  );
 
   return new ImageResponse(
     (

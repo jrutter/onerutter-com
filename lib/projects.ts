@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { existingPath } from "@/lib/fs-root";
 
-const projectsDir = path.join(process.cwd(), "content/projects");
+function projectsDir() {
+  return existingPath(path.join(process.cwd(), "content/projects"), "content/projects");
+}
 
 export type ProjectStatus = "live" | "building" | "placeholder";
 
@@ -31,7 +34,7 @@ function optionalString(value: unknown, file: string, field: string) {
 }
 
 function readProject(fileName: string): Project {
-  const raw = fs.readFileSync(path.join(projectsDir, fileName), "utf8");
+  const raw = fs.readFileSync(path.join(projectsDir(), fileName), "utf8");
   const { data, content } = matter(raw);
   const slug = fileName.replace(/\.md$/, "");
 
@@ -90,7 +93,7 @@ function readProject(fileName: string): Project {
 
 export function getProjects() {
   return fs
-    .readdirSync(projectsDir)
+    .readdirSync(projectsDir())
     .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
     .map(readProject)
     .sort((a, b) => a.order - b.order);

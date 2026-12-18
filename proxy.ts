@@ -22,9 +22,14 @@ function isHiddenTravelFile(pathname: string, searchParams: URLSearchParams) {
 }
 
 export function proxy(request: NextRequest) {
+  const { pathname, searchParams } = request.nextUrl;
+  // Cloudflare reads public/_headers. Next would otherwise serve that file.
+  if (pathname === "/_headers") {
+    return new NextResponse(null, { status: 404, headers: { "X-Robots-Tag": "noindex" } });
+  }
+
   if (travelSectionPublic) return NextResponse.next();
 
-  const { pathname, searchParams } = request.nextUrl;
   // The index page's own notFound() prerenders as an empty shell. Rewrite
   // to a path with no route so the visitor gets the same site 404 as an
   // album URL, with the address bar left on /travel.
@@ -41,5 +46,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/travel", "/travel/:path*", "/_next/image"],
+  matcher: ["/travel", "/travel/:path*", "/_next/image", "/_headers"],
 };

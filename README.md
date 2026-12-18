@@ -52,3 +52,5 @@ The contact form on `/hello` sends through Resend. Variable names are in `.env.e
 Notes are `content/notes/*.mdx`. Trips are `content/trips/<slug>/index.mdx`. `places`, when set, is a country or city centroid at two decimal places, never an exact spot, and is not shown. `/travel` is a timeline of trips that have photographs. Lab projects are `content/projects/*.md`. The home row is Agentic Checkout Index, Tails over Thames, and Mind the Timetable.
 
 Vercel auto-deploys `main` to production. Each pull request gets a preview deployment.
+
+Cloudflare Workers can run the same app beside Vercel. See [docs/cloudflare.md](docs/cloudflare.md). That path does not change DNS or the Vercel project.
