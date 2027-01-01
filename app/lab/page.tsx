@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 };
 
 const sections: { id: string; heading: string; match: (project: Project) => boolean }[] = [
-  { id: "lab-live", heading: "Live", match: (project) => project.status === "live" },
   {
-    id: "lab-building-experiments",
-    heading: "Building + Experiments",
-    match: (project) => project.status === "building" || project.status === "experiment",
+    id: "lab-active",
+    heading: "Active Projects",
+    match: (project) => project.status === "live" || project.status === "building",
   },
+  { id: "lab-experiments", heading: "Experiments", match: (project) => project.status === "experiment" },
   { id: "lab-ideas", heading: "Ideas", match: (project) => project.status === "placeholder" },
 ];
 

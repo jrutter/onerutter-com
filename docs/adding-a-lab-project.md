@@ -1,6 +1,6 @@
 # Adding a Lab project
 
-Lab entries are Markdown files in `content/projects/`. Add one only when Jake has named the project. The loader is `lib/projects.ts`. The Lab page lists every file except names that start with `_`, sorted by `order`, in three groups: Live, Building + Experiments, and Ideas. A group with no projects is omitted.
+Lab entries are Markdown files in `content/projects/`. Add one only when Jake has named the project. The loader is `lib/projects.ts`. The Lab page lists every file except names that start with `_`, sorted by `order`, in three groups: Active Projects (`live` and `building`), Experiments, and Ideas. Cards keep their own status labels. A group with no projects is omitted.
 
 Copy an existing file to `content/projects/<slug>.md`. The filename is the slug.
 
