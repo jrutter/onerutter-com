@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LabCard, labTones } from "@/components/lab-card";
-import { getProjects } from "@/lib/projects";
+import { getProjects, type Project } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "The Lab",
@@ -14,9 +14,18 @@ export const metadata: Metadata = {
   },
 };
 
+const sections: { id: string; heading: string; match: (project: Project) => boolean }[] = [
+  {
+    id: "lab-active",
+    heading: "Active Projects",
+    match: (project) => project.status === "live" || project.status === "building",
+  },
+  { id: "lab-experiments", heading: "Experiments", match: (project) => project.status === "experiment" },
+  { id: "lab-ideas", heading: "Ideas", match: (project) => project.status === "placeholder" },
+];
+
 export default function LabPage() {
   const projects = getProjects();
-  const tones = labTones(projects.length);
 
   return (
     <main id="content">
@@ -38,13 +47,26 @@ export default function LabPage() {
           </p>
         </div>
 
-        <ul className="lab-grid">
-          {projects.map((project, index) => (
-            <li key={project.slug}>
-              <LabCard project={project} tone={tones[index]} />
-            </li>
-          ))}
-        </ul>
+        {sections.map((section) => {
+          const items = projects.filter(section.match);
+          if (items.length === 0) return null;
+          const tones = labTones(items.length);
+
+          return (
+            <section key={section.id} className="lab-section" aria-labelledby={section.id}>
+              <h2 className="kicker" id={section.id}>
+                {section.heading}
+              </h2>
+              <ul className="lab-grid">
+                {items.map((project, index) => (
+                  <li key={project.slug}>
+                    <LabCard project={project} tone={tones[index]} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </main>
   );
