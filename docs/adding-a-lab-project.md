@@ -8,7 +8,7 @@ Copy an existing file to `content/projects/<slug>.md`. The filename is the slug.
 ---
 title: Project name
 summary: The sentence on the Lab card, in Jake's wording.
-status: live            # live, building, or placeholder
+status: live            # live, building, experiment, or placeholder
 url: https://example.com  # omit when there is nothing to link
 tags: []
 featured: false
@@ -22,7 +22,7 @@ order: 100              # Lab sort. Lower comes first.
 
 Required: `title`, `summary`, `status`, `tags` (a list of strings), `featured` (boolean), `order` (number). `url` must be absolute when it is set. A `featured: true` project must have a `url`. The build fails if a required field is missing or the wrong type.
 
-Status labels on the card are Live, Building, and “No link yet” (`placeholder`). A card with a `url` links out. A card without one is not a link.
+Status labels on the card are Live, Building, Experiment, and “No link yet” (`placeholder`). A card with a `url` links out. A card without one is not a link.
 
 The home row is a separate treatment. It is Agentic Checkout Index (1), Tails over Thames (2), and Mind the Timetable (3). Three Today and Bangers & Postcodes stay on `/lab`. Their paper, ink, and clay materials and the monograms are hardcoded in `components/build-card.tsx` for those slugs. Agentic Checkout Index uses its Lab title and summary. Putting `featured: true` on another project adds a home card, and an unmapped slug falls back to the paper card with a “3” monogram. Do that only when Jake asks, and give the new slug its own entry in `presentation`.
 

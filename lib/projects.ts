@@ -4,7 +4,7 @@ import matter from "gray-matter";
 
 const projectsDir = path.join(process.cwd(), "content/projects");
 
-export type ProjectStatus = "live" | "building" | "placeholder";
+export type ProjectStatus = "live" | "building" | "experiment" | "placeholder";
 
 export type Project = {
   slug: string;
@@ -22,7 +22,7 @@ export type Project = {
   body: string;
 };
 
-const statuses = new Set<ProjectStatus>(["live", "building", "placeholder"]);
+const statuses = new Set<ProjectStatus>(["live", "building", "experiment", "placeholder"]);
 
 function optionalString(value: unknown, file: string, field: string) {
   if (value == null || value === "") return undefined;
@@ -42,7 +42,7 @@ function readProject(fileName: string): Project {
     throw new Error(`${fileName}: summary is required`);
   }
   if (typeof data.status !== "string" || !statuses.has(data.status as ProjectStatus)) {
-    throw new Error(`${fileName}: status must be live, building, or placeholder`);
+    throw new Error(`${fileName}: status must be live, building, experiment, or placeholder`);
   }
   if (!Array.isArray(data.tags) || data.tags.some((tag) => typeof tag !== "string")) {
     throw new Error(`${fileName}: tags must be a list of strings`);
@@ -105,6 +105,7 @@ export function getFeaturedProjects() {
 export function statusLabel(status: ProjectStatus) {
   if (status === "live") return "Live";
   if (status === "building") return "Building";
+  if (status === "experiment") return "Experiment";
   return "No link yet";
 }
 
